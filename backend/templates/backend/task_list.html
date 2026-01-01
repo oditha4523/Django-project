@@ -1,0 +1,53 @@
+{% extends 'backend/base.html' %}
+
+{% block title %}All Tasks - Task Manager{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2>All Tasks ({{ tasks|length }})</h2>
+        <a href="{% url 'task_create' %}" class="btn btn-primary">+ New Task</a>
+    </div>
+    
+    {% if tasks %}
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="background-color: #f8f9fa; text-align: left;">
+                <th style="padding: 12px; border-bottom: 2px solid #dee2e6;">Title</th>
+                <th style="padding: 12px; border-bottom: 2px solid #dee2e6;">Status</th>
+                <th style="padding: 12px; border-bottom: 2px solid #dee2e6;">Created</th>
+                <th style="padding: 12px; border-bottom: 2px solid #dee2e6;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for task in tasks %}
+            <tr>
+                <td style="padding: 12px; border-bottom: 1px solid #dee2e6;">
+                    <a href="{% url 'task_detail' task.pk %}" style="color: #3498db; text-decoration: none; font-weight: 500;">
+                        {{ task.title }}
+                    </a>
+                </td>
+                <td style="padding: 12px; border-bottom: 1px solid #dee2e6;">
+                    <span class="status-badge status-{{ task.status }}">
+                        {{ task.get_status_display }}
+                    </span>
+                </td>
+                <td style="padding: 12px; border-bottom: 1px solid #dee2e6;">
+                    {{ task.created_at|date:"M d, Y" }}
+                </td>
+                <td style="padding: 12px; border-bottom: 1px solid #dee2e6;">
+                    <a href="{% url 'task_update' task.pk %}" class="btn btn-secondary" style="padding: 5px 10px; font-size: 12px;">Edit</a>
+                    <a href="{% url 'task_delete' task.pk %}" class="btn btn-danger" style="padding: 5px 10px; font-size: 12px;">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div style="text-align: center; padding: 40px; color: #666;">
+        <p style="font-size: 18px; margin-bottom: 20px;">No tasks yet!</p>
+        <a href="{% url 'task_create' %}" class="btn btn-primary">Create your first task</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

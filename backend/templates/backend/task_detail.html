@@ -1,0 +1,40 @@
+{% extends 'backend/base.html' %}
+
+{% block title %}{{ task.title }} - Task Manager{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+        <div>
+            <h2>{{ task.title }}</h2>
+            <span class="status-badge status-{{ task.status }}" style="margin-top: 10px;">
+                {{ task.get_status_display }}
+            </span>
+        </div>
+        <div>
+            <a href="{% url 'task_update' task.pk %}" class="btn btn-primary">Edit</a>
+            <a href="{% url 'task_delete' task.pk %}" class="btn btn-danger">Delete</a>
+        </div>
+    </div>
+    
+    <hr style="border: none; border-top: 1px solid #eee; margin: 20px 0;">
+    
+    <div style="margin-bottom: 20px;">
+        <h3 style="color: #666; font-size: 14px; margin-bottom: 10px;">Description</h3>
+        <p style="white-space: pre-wrap;">{{ task.description|default:"No description provided." }}</p>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; color: #666; font-size: 14px;">
+        <div>
+            <strong>Created:</strong><br>
+            {{ task.created_at|date:"F d, Y - H:i" }}
+        </div>
+        <div>
+            <strong>Last Updated:</strong><br>
+            {{ task.updated_at|date:"F d, Y - H:i" }}
+        </div>
+    </div>
+</div>
+
+<a href="{% url 'task_list' %}" class="btn btn-secondary">← Back to List</a>
+{% endblock %}
